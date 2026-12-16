@@ -14,19 +14,19 @@ on:
       patch_url:
         description: "URL патча credits-park для 3.8.51"
         required: false
-        default: "https://files.catbox.moe/jxpbtl.patch"
+        default: "https://files.catbox.moe/uh60vg.patch"
       patch_sha256:
         description: "sha256 патча"
         required: false
-        default: "e2bdeea394cd84033836c12ae9a4cf3d8e015974a0fc0c05bb9d631c17cbc68c"
+        default: "907251e20456a06bc77157af2956cfb021ea438d783951b4697ee60b42ca5cc9"
       image_tag:
         description: "тег образа в ghcr"
         required: false
-        default: "credits-park-v34"
+        default: "credits-park-v35"
 
 env:
-  PATCH_URL: ${{ github.event.inputs.patch_url || 'https://files.catbox.moe/jxpbtl.patch' }}
-  PATCH_SHA256: ${{ github.event.inputs.patch_sha256 || 'e2bdeea394cd84033836c12ae9a4cf3d8e015974a0fc0c05bb9d631c17cbc68c' }}
+  PATCH_URL: ${{ github.event.inputs.patch_url || 'https://files.catbox.moe/uh60vg.patch' }}
+  PATCH_SHA256: ${{ github.event.inputs.patch_sha256 || '907251e20456a06bc77157af2956cfb021ea438d783951b4697ee60b42ca5cc9' }}
 
 jobs:
   test:
@@ -52,6 +52,7 @@ jobs:
           grep -q 'entitlement?: "none"'          src/lib/db/providerLimits.ts
           grep -q 'next.entitlement !== "none"'   src/lib/usage/providerLimitsCache.ts
           grep -q "NAIVE_RESET_OFFSET_MINUTES"     open-sse/services/quotaResetParsing.ts
+          grep -q "buildFairUsagePolicyFallback"   open-sse/services/quotaTextCooldowns.ts
           echo "маркеры патча на месте"
 
       - uses: actions/setup-node@v4
@@ -76,7 +77,8 @@ jobs:
             tests/unit/credits-park-vs-credential-probe.test.ts \
             tests/unit/glm-team-quota.test.ts \
             tests/unit/glm-reset-card-cache.test.ts \
-            tests/unit/zai-naive-reset-is-beijing-time.test.ts
+            tests/unit/zai-naive-reset-is-beijing-time.test.ts \
+            tests/unit/zai-fup-cooldown-hour.test.ts
 
   image:
     name: build runner-base image
@@ -127,7 +129,7 @@ jobs:
             OMNIROUTE_BUILD_WORKERS=1
             OMNIROUTE_USE_TURBOPACK=0
             OMNIROUTE_BUILD_MEMORY_MB=10240
-          tags: ghcr.io/${{ github.repository_owner }}/omniroute:${{ github.event.inputs.image_tag || 'credits-park-v34' }}
+          tags: ghcr.io/${{ github.repository_owner }}/omniroute:${{ github.event.inputs.image_tag || 'credits-park-v35' }}
           cache-from: type=gha,scope=runner-base
           cache-to: type=gha,scope=runner-base,mode=max
           provenance: false
