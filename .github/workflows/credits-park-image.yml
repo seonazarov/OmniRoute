@@ -14,19 +14,19 @@ on:
       patch_url:
         description: "URL патча credits-park для 3.8.51"
         required: false
-        default: "https://files.catbox.moe/ftlkyh.patch"
+        default: "https://files.catbox.moe/6xhqxd.patch"
       patch_sha256:
         description: "sha256 патча"
         required: false
-        default: "48b6105f646a1479eabfe0275a360086ceba5a5a2c6f1469d5bdf6a86eaeb898"
+        default: "3e09de1495f8ecdd7e6b58b4c0ee5456ecdbaac572acc7794d60fb5b8381ba50"
       image_tag:
         description: "тег образа в ghcr"
         required: false
-        default: "credits-park-v36"
+        default: "credits-park-v37"
 
 env:
-  PATCH_URL: ${{ github.event.inputs.patch_url || 'https://files.catbox.moe/ftlkyh.patch' }}
-  PATCH_SHA256: ${{ github.event.inputs.patch_sha256 || '48b6105f646a1479eabfe0275a360086ceba5a5a2c6f1469d5bdf6a86eaeb898' }}
+  PATCH_URL: ${{ github.event.inputs.patch_url || 'https://files.catbox.moe/6xhqxd.patch' }}
+  PATCH_SHA256: ${{ github.event.inputs.patch_sha256 || '3e09de1495f8ecdd7e6b58b4c0ee5456ecdbaac572acc7794d60fb5b8381ba50' }}
 
 jobs:
   test:
@@ -129,7 +129,7 @@ jobs:
             OMNIROUTE_BUILD_WORKERS=1
             OMNIROUTE_USE_TURBOPACK=0
             OMNIROUTE_BUILD_MEMORY_MB=10240
-          tags: ghcr.io/${{ github.repository_owner }}/omniroute:${{ github.event.inputs.image_tag || 'credits-park-v36' }}
+          tags: ghcr.io/${{ github.repository_owner }}/omniroute:${{ github.event.inputs.image_tag || 'credits-park-v37' }}
           cache-from: type=gha,scope=runner-base
           cache-to: type=gha,scope=runner-base,mode=max
           provenance: false
